@@ -192,6 +192,7 @@ Nos dois casos a confirmação exibida é a mesma:
 | Sobrenome | opcional |
 | Sexo | obrigatório, apenas Masculino ou Feminino |
 | Sua idade | obrigatório, número inteiro de 1 a 120 |
+| Nível de conhecimento | obrigatório: Nunca toquei, Sou iniciante ou Sou intermediário |
 | Telefone | opcional; se preenchido, precisa ser `(61) 99999-9999` |
 | E-mail | obrigatório, formato validado |
 | Tenho interesse | checkbox, marcado por padrão |
@@ -237,7 +238,7 @@ worker/                      o que roda no servidor, nunca servido ao visitante
 
 scripts/gerar-senha.mjs      gera o hash da senha, pelo terminal
 scripts/gerar-senha.html     o mesmo, pelo navegador, sem instalar nada
-arte/logo-original.png       arte da logo em alta, fora do site
+arte/logo-completa.png       a logo inteira, com o nome, fora do site
 wrangler.jsonc               configuração do Worker e do banco
 .dev.vars.exemplo            modelo do .dev.vars (que nunca vai para o git)
 ```
@@ -256,13 +257,27 @@ custa caro ali.
 
 ### Logo
 
-`public/assets/img/logo.png` é usada no favicon, no cabeçalho (48×48) e no
-rodapé (40×40). O arquivo está em 256×256 e 109 KB — já cobre telas de alta
-densidade com folga. A arte original em 2048×2048 ficou em
-`arte/logo-original.png`, fora de `public/`, para impressão e redes sociais:
-ela existe no repositório mas não é publicada.
-Se for trocar a logo, redimensione antes de commitar: a versão original pesava
-7,9 MB, quinze vezes mais que todo o resto das imagens do site somado.
+A logo tem duas formas, e a distinção importa:
+
+- `arte/logo-completa.png` — a arte inteira: o tambor, **DAVI RAMOS** e
+  **DRUM SCHOOL**. Fica fora de `public/`, então não é publicada. É a versão
+  para impressão, redes sociais e qualquer uso em tamanho grande.
+- `public/assets/img/logo.png` — **só o tambor**, quadrado, 256×256 e 48 KB.
+  É esta que o site usa, e sempre pequena: favicon, cabeçalho (48×48), rodapé
+  (40×40) e painel (64×64 e 36×36). A arte completa, com o nome, ficaria
+  ilegível nesses tamanhos — e o nome já aparece escrito ao lado dela.
+
+As duas têm **fundo transparente**. A arte original vinha sobre preto; o fundo
+foi removido usando o brilho de cada pixel como canal alfa, de modo que a
+antisserrilha das bordas virasse transparência de verdade em vez de uma borda
+serrilhada. O script que fez isso não está no repositório porque é de uso
+único — se precisar refazer, o essencial é descartar como ruído tudo abaixo de
+um brilho de ~18, senão o ruído de compressão do JPEG vira pontinhos coloridos
+espalhados pelo fundo.
+
+Se for trocar a logo de novo, redimensione antes de commitar: uma versão
+anterior pesava 7,9 MB, quinze vezes mais que todo o resto das imagens do site
+somado.
 
 Se o arquivo faltar, a página degrada de propósito — o favicon não carrega
 e no lugar da marca aparece o nome escrito "JustDrums", sem quebrar o layout.

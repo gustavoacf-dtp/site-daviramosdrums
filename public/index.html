@@ -530,6 +530,20 @@
             </div>
 
             <div class="field">
+              <label for="nivel"
+                >Nível de conhecimento
+                <span class="req" aria-hidden="true">*</span></label
+              >
+              <select id="nivel" name="nivel" required>
+                <option value="">Selecione…</option>
+                <option value="Nunca toquei">Nunca toquei</option>
+                <option value="Sou iniciante">Sou iniciante</option>
+                <option value="Sou intermediário">Sou intermediário</option>
+              </select>
+              <p class="field-error" data-error-for="nivel" hidden></p>
+            </div>
+
+            <div class="field">
               <label for="telefone"
                 >Telefone de contato
                 <span class="optional">(opcional)</span></label

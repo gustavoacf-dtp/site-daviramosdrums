@@ -410,6 +410,9 @@
     if (!marcar(c.idade, idadeOk ? "" : "Informe uma idade válida."))
       erros.push(c.idade);
 
+    if (!marcar(c.nivel, c.nivel.value ? "" : "Selecione uma opção."))
+      erros.push(c.nivel);
+
     if (
       !marcar(
         c.email,
@@ -440,6 +443,7 @@
       nomeCompleto: nomeCompleto,
       sexo: c.sexo.value,
       idade: c.idade.value,
+      nivel: c.nivel.value,
       telefone: c.telefone.value.trim(),
       email: c.email.value.trim(),
       interesse: c.interesse.checked ? "Sim" : "Não",
@@ -453,6 +457,7 @@
       "Nome: " + d.nomeCompleto,
       "Sexo: " + d.sexo,
       "Idade: " + d.idade,
+      "Nível: " + d.nivel,
       "Telefone: " + (d.telefone || "não informado"),
       "E-mail: " + d.email,
       "Tenho interesse: " + d.interesse,
@@ -499,6 +504,7 @@
             nome: dados.nomeCompleto,
             sexo: dados.sexo,
             idade: dados.idade,
+            nivel: dados.nivel,
             telefone: dados.telefone,
             email: dados.email,
             interesse: dados.interesse,
