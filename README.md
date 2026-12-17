@@ -239,6 +239,7 @@ worker/                      o que roda no servidor, nunca servido ao visitante
 scripts/gerar-senha.mjs      gera o hash da senha, pelo terminal
 scripts/gerar-senha.html     o mesmo, pelo navegador, sem instalar nada
 arte/logo-completa.png       a logo inteira, com o nome, fora do site
+arte/banners/                banners de divulgação, e o HTML que os gera
 wrangler.jsonc               configuração do Worker e do banco
 .dev.vars.exemplo            modelo do .dev.vars (que nunca vai para o git)
 ```
@@ -247,6 +248,26 @@ Seções da página, nesta ordem: cabeçalho, hero, sobre mim, aulas, meus aluno
 vídeos, redes sociais, contato e rodapé. **A ordem do menu segue a da página** —
 se mexer numa, mexa na outra, senão o clique pula para trás e o destaque do
 menu durante a rolagem sai trocado.
+
+### Banners de divulgação
+
+`arte/banners/` tem as peças para WhatsApp e Instagram, e o `banner.html` que
+as gera. Nada disso vai para o ar — `arte/` fica fora de `public/`.
+
+| Arquivo | Onde usar |
+|---|---|
+| `banner-quadrado-1080.png` | feed do Instagram, conversa do WhatsApp |
+| `banner-stories-1080x1920.png` | Stories e Status |
+
+Para mudar a chamada, a foto ou as cores, edite o `banner.html`, abra no
+navegador e tire um print de cada peça — ou aponte o Playwright para os ids
+`quadrado` e `historia`.
+
+Duas coisas do arquivo não são enfeite. As cores saem do `:root` do site, e
+se a paleta mudar lá precisam mudar aqui também. E na peça vertical o
+Instagram cobre os ~250 px de cima com o nome do perfil e os ~250 px de baixo
+com a barra de resposta: por isso todo o conteúdo fica entre 260 e 1660, e o
+vazio no rodapé é proposital.
 
 ### Imagens
 

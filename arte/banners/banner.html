@@ -1,0 +1,273 @@
+<!doctype html>
+<!--
+  Fonte dos banners de divulgacao. Nao vai para o ar: arte/ fica fora de public/.
+
+  Para gerar os PNGs de novo, abra este arquivo no navegador e tire um print de
+  cada peca, ou use o Playwright apontando para os ids "quadrado" e "historia".
+
+  Duas coisas que nao sao enfeite:
+  - As cores saem do :root do site. Se a paleta mudar la, mude aqui tambem.
+  - Na peca vertical, o Instagram cobre os ~250px de cima com o nome do perfil
+    e os ~250px de baixo com a barra de resposta. Todo o conteudo fica entre
+    260 e 1660 por causa disso; o vazio no rodape e proposital.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Banners Davi Ramos</title>
+    <style>
+      /* Paleta tirada do :root do site, sem inventar cor nenhuma. */
+      :root {
+        --bg: #0d0c0f;
+        --surface: #1b1a20;
+        --line: #322f3a;
+        --text: #f5f2ef;
+        --muted: #a9a2b0;
+        --accent: #f2b53c;
+        --accent-strong: #ffc85e;
+        --accent-ink: #201603;
+        --whats: #25d366;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #555; font-family: "Inter Display", Inter, sans-serif; }
+
+      .peca {
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        margin: 24px;
+      }
+      .quadrado { width: 1080px; height: 1080px; }
+      .historia { width: 1080px; height: 1920px; }
+
+      /* ---------- foto e véu ---------- */
+      .foto {
+        position: absolute;
+        inset: 0;
+        background-image: url("../../public/assets/img/foto_conteudo.jpg");
+        background-size: cover;
+      }
+      .quadrado .foto { left: 46%; background-position: 46% 18%; }
+      .historia .foto { background-position: 50% 12%; height: 62%; }
+
+      /* O degradê precisa ser forte o bastante para o texto ficar legível
+         sobre a foto mesmo numa miniatura de conversa do WhatsApp. */
+      .veu { position: absolute; inset: 0; }
+      .quadrado .veu {
+        background:
+          linear-gradient(90deg, var(--bg) 44%, rgba(13, 12, 15, 0.86) 52%, rgba(13, 12, 15, 0.12) 68%, transparent 82%),
+          linear-gradient(to top, var(--bg) 4%, rgba(13, 12, 15, 0.1) 22%);
+      }
+      .historia .veu {
+        background:
+          linear-gradient(to bottom, rgba(13, 12, 15, 0.55) 0%, rgba(13, 12, 15, 0.1) 18%, rgba(13, 12, 15, 0.75) 44%, var(--bg) 58%),
+          radial-gradient(70% 40% at 50% 100%, rgba(242, 181, 60, 0.1), transparent 70%);
+      }
+
+      /* brilho âmbar, o mesmo toque de marca do site */
+      .brilho {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 181, 60, 0.22), transparent 68%);
+      }
+      .quadrado .brilho { width: 760px; height: 760px; left: -300px; bottom: -340px; }
+      .historia .brilho { width: 1000px; height: 1000px; left: -260px; bottom: -420px; }
+
+      .conteudo { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+      /* ---------- marca ---------- */
+      .marca { display: flex; align-items: center; gap: 20px; }
+      .marca img { width: 86px; height: 86px; }
+      .marca-nome {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .marca-nome b { color: var(--accent); font-weight: 800; }
+      .marca-sub {
+        display: block;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* ---------- chamada ---------- */
+      .etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        align-self: flex-start;
+        padding: 14px 26px;
+        border: 1px solid rgba(242, 181, 60, 0.45);
+        border-radius: 999px;
+        background: rgba(242, 181, 60, 0.1);
+        color: var(--accent-strong);
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+      }
+      h1 .hl {
+        color: var(--accent);
+        display: block;
+      }
+
+      .itens { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+      .itens li {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 31px;
+        color: #e4dfe6;
+        font-weight: 500;
+      }
+      .itens b { color: var(--text); font-weight: 700; }
+      .marcador {
+        flex: 0 0 auto;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 7px rgba(242, 181, 60, 0.14);
+      }
+
+      /* ---------- endereço do site ---------- */
+      .endereco {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        border-top: 1px solid var(--line);
+        background: rgba(27, 26, 32, 0.78);
+      }
+      .endereco span {
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .endereco span i { font-style: normal; color: var(--accent); }
+      .selo-whats {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--whats);
+        color: #05230f;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      /* =================== quadrado 1080x1080 =================== */
+      .quadrado .conteudo { padding: 66px 64px 150px; }
+      .quadrado .marca { margin-bottom: auto; }
+      .quadrado .etiqueta { margin-bottom: 30px; font-size: 21px; }
+      .quadrado h1 { font-size: 74px; max-width: 540px; margin-bottom: 38px; }
+      .quadrado .itens { gap: 16px; }
+      .quadrado .itens li { font-size: 27px; }
+      .quadrado .endereco {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 122px;
+      }
+      .quadrado .endereco span { font-size: 42px; }
+
+      /* =================== história 1080x1920 =================== */
+      .historia .conteudo { padding: 260px 80px 0; }
+      .historia .marca { margin-bottom: 447px; }
+      .historia .etiqueta { margin-bottom: 40px; font-size: 26px; }
+      .historia h1 { font-size: 112px; margin-bottom: 52px; }
+      .historia .itens { gap: 24px; }
+      .historia .itens li { font-size: 38px; }
+      .historia .endereco {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 420px;
+        padding-bottom: 260px;
+        flex-direction: column;
+        gap: 22px;
+        justify-content: center;
+      }
+      .historia .endereco span { font-size: 46px; }
+    </style>
+  </head>
+  <body>
+    <!-- ============ 1080x1080: feed do Instagram e conversa do WhatsApp ============ -->
+    <div class="peca quadrado" id="quadrado">
+      <div class="foto"></div>
+      <div class="veu"></div>
+      <div class="brilho"></div>
+
+      <div class="conteudo">
+        <div class="marca">
+          <img src="../../public/assets/img/logo.png" alt="" />
+          <p class="marca-nome">
+            Davi<b>&nbsp;Ramos</b>
+            <span class="marca-sub">DRUM SCHOOL</span>
+          </p>
+        </div>
+
+        <p class="etiqueta">📍 Brasília e entorno</p>
+
+        <h1>Aprenda bateria<span class="hl">desde o primeiro toque.</span></h1>
+
+        <ul class="itens">
+          <li><span class="marcador"></span><span><b>Iniciante</b> e intermediário</span></li>
+          <li><span class="marcador"></span><span><b>Aulas presenciais</b>, no seu ritmo</span></li>
+          <li><span class="marcador"></span><span><b>Valores</b> combinados direto comigo</span></li>
+        </ul>
+      </div>
+
+      <div class="endereco">
+        <span>www.daviramosdrums<i>.com.br</i></span>
+      </div>
+    </div>
+
+    <!-- ============ 1080x1920: stories e status ============ -->
+    <div class="peca historia" id="historia">
+      <div class="foto"></div>
+      <div class="veu"></div>
+      <div class="brilho"></div>
+
+      <div class="conteudo">
+        <div class="marca">
+          <img src="../../public/assets/img/logo.png" alt="" />
+          <p class="marca-nome">
+            Davi<b>&nbsp;Ramos</b>
+            <span class="marca-sub">DRUM SCHOOL</span>
+          </p>
+        </div>
+
+        <p class="etiqueta">📍 Brasília e entorno</p>
+
+        <h1>Aprenda bateria<span class="hl">desde o primeiro toque.</span></h1>
+
+        <ul class="itens">
+          <li><span class="marcador"></span><span><b>Iniciante</b> e intermediário</span></li>
+          <li><span class="marcador"></span><span><b>Aulas presenciais</b>, no seu ritmo</span></li>
+          <li><span class="marcador"></span><span><b>Valores</b> combinados direto comigo</span></li>
+        </ul>
+      </div>
+
+      <div class="endereco">
+        <span>www.daviramosdrums<i>.com.br</i></span>
+        <span class="selo-whats">Fale comigo no WhatsApp</span>
+      </div>
+    </div>
+  </body>
+</html>
